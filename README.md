@@ -11,7 +11,7 @@ Abra o arquivo `index.html` no navegador (dois cliques). Não precisa instalar n
 - **Mural de cortiça** com 30 memórias de Rafa e Juju: e-mails impressos, polaroids, post-its e etiquetas. Clique num papel para ler o trecho do livro; arraste para mudar de lugar.
 - **Filtros por tema**: amor e saudade, família, escola e palavras, lugares, música/livros/esporte.
 - **Linha do tempo** dos 24 e-mails, na ordem do livro, com o campo "Enviada" de cada um.
-- **Vire o livro**: gira o mural e mostra o outro lado, com 13 memórias dos e-mails entre João e Vivina enquanto escreviam a história (link direto: `index.html#joao-vivina`).
+- **Vire o livro**: o botão fica fixo no topo (ou aperte a tecla **V**). Ele gira a página e troca o tema inteiro: o lado de Rafa e Juju tem cara de caderno e mural de adolescente; o lado de João e Vivina tem cara de mesa de escritor, com cartas datilografadas e fichas de biblioteca. São 13 memórias dos e-mails entre os autores (link direto: `index.html#joao-vivina`).
 - Campo "Trabalho de" no rodapé para colocar o nome e a turma.
 
 As citações são literais do livro, com a grafia dos personagens. As imagens em `assets/` são colagens de Christiane Costa reproduzidas do livro.
