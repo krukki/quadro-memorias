@@ -1,0 +1,1237 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Quadro de Memórias Nós 4</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<meta name="description" content="Quadro de memórias digital do livro Nós 4, de João Anzanello Carrascoza e Vivina de Assis Viana.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Caveat:wght@500;700&family=Courier+Prime:wght@400;700&family=Instrument+Serif:ital@0;1&family=Literata:ital,opsz,wght@0,7..72,400;0,7..72,600;1,7..72,400&display=swap">
+<style>
+/* Layout: faixa mostarda com retícula (como as colagens do livro) → mural de cortiça com moldura de madeira,
+   onde cada memória é um papel preso: e-mail impresso, polaroid, post-it ou etiqueta de viagem.
+   Visual único e deliberado (objeto físico), igual em tema claro e escuro. */
+:root {
+  color-scheme: light;
+  --mustard: #d6a62c;
+  --mustard-deep: #a87a12;
+  --cream: #fbf6e8;
+  --paper: #fffdf7;
+  --ink: #2a2017;
+  --ink-soft: #5c4a37;
+  --cork: #b8875a;
+  --wood: #4f3420;
+  --string: #b3261e;
+  --rafa: #2c5a74;
+  --juju: #b5432c;
+  --postit-y: #fbe48a;
+  --postit-p: #f7c6c0;
+  --postit-b: #c8e1ea;
+  --postit-g: #d6e8b9;
+  --kraft: #d9b98a;
+  --f-display: "Instrument Serif", "Iowan Old Style", Georgia, serif;
+  --f-body: "Literata", Georgia, "Times New Roman", serif;
+  --f-hand: "Caveat", "Comic Sans MS", "Segoe Print", cursive;
+  --f-mono: "Courier Prime", "Courier New", ui-monospace, monospace;
+}
+* { box-sizing: border-box; }
+html { background: var(--wood); }
+body {
+  margin: 0;
+  background: var(--cream);
+  color: var(--ink);
+  font-family: var(--f-body);
+  font-size: 16px;
+  line-height: 1.55;
+}
+.wrap {
+  max-width: 1240px;
+  margin: 0 auto;
+  padding-left: max(16px, env(safe-area-inset-left, 0px));
+  padding-right: max(16px, env(safe-area-inset-right, 0px));
+}
+:focus-visible { outline: 3px solid var(--rafa); outline-offset: 3px; }
+
+/* ---------- topo ---------- */
+.hero {
+  margin-top: calc(-1 * env(safe-area-inset-top, 0px));
+  padding-top: calc(env(safe-area-inset-top, 0px) + 2.5rem);
+  padding-bottom: 2.5rem;
+  background-color: var(--mustard);
+  background-image: radial-gradient(rgba(255,255,255,.22) 1.2px, transparent 1.6px);
+  background-size: 7px 7px;
+  border-bottom: 6px solid var(--wood);
+}
+.hero .wrap {
+  display: grid;
+  grid-template-columns: minmax(0, 420px) minmax(0, 1fr);
+  gap: 2.5rem;
+  align-items: center;
+}
+.cover {
+  position: relative;
+  background: var(--paper);
+  padding: 2rem 1.6rem 1.6rem;
+  transform: rotate(-1.5deg);
+  box-shadow: 10px 12px 0 var(--mustard-deep), 0 18px 30px rgba(0,0,0,.25);
+}
+.cover .clip { position: absolute; top: -26px; right: 34px; width: 34px; height: 78px; }
+.eyebrow {
+  font-family: var(--f-mono);
+  font-size: .78rem;
+  letter-spacing: .14em;
+  text-transform: uppercase;
+  color: var(--ink-soft);
+  margin: 0;
+}
+.cover h1 {
+  font-family: var(--f-display);
+  font-style: italic;
+  font-weight: 400;
+  font-size: clamp(4.2rem, 11vw, 7rem);
+  line-height: .9;
+  margin: .4rem 0 .9rem;
+  letter-spacing: -.01em;
+}
+.cover h1 .four { font-style: normal; }
+.labels { display: flex; flex-wrap: wrap; gap: .4rem; }
+.label {
+  font-family: var(--f-body);
+  font-size: .86rem;
+  padding: .15rem .55rem;
+  background: var(--mustard);
+  color: var(--ink);
+}
+.label.dark { background: var(--ink); color: var(--cream); }
+.label.ill { background: transparent; border: 1px solid var(--ink-soft); color: var(--ink-soft); font-size: .76rem; }
+.hero-text { min-width: 0; color: var(--ink); }
+.subject-line {
+  display: inline-flex;
+  align-items: baseline;
+  gap: .6rem;
+  background: var(--paper);
+  padding: .45rem .9rem;
+  border-radius: 4px;
+  font-family: var(--f-mono);
+  font-size: .9rem;
+  box-shadow: 0 2px 0 rgba(0,0,0,.15);
+}
+.subject-line b { color: var(--juju); font-weight: 700; }
+.subject-line span { font-family: var(--f-display); font-style: italic; font-size: 1.35rem; color: var(--juju); }
+.hero-text p.lead {
+  font-size: 1.08rem;
+  max-width: 62ch;
+  margin: 1rem 0 1.4rem;
+}
+.distance { width: 100%; max-width: 620px; height: auto; display: block; }
+.distance text { font-family: var(--f-mono); fill: var(--ink); }
+.distance .hand { font-family: var(--f-hand); font-size: 22px; fill: var(--ink); }
+
+/* ---------- barra de controles ---------- */
+.controls {
+  position: sticky;
+  top: env(safe-area-inset-top, 0px);
+  z-index: 20;
+  background: var(--cream);
+  border-bottom: 1px solid rgba(42,32,23,.15);
+}
+body::before {
+  content: ""; position: fixed; inset: 0 0 auto;
+  height: env(safe-area-inset-top, 0px); z-index: 30; background: var(--cream);
+}
+.controls .wrap {
+  display: flex;
+  flex-wrap: wrap;
+  gap: .6rem 1rem;
+  align-items: center;
+  justify-content: space-between;
+  padding-block: .7rem;
+}
+.chips { display: flex; flex-wrap: wrap; gap: .4rem; }
+.chip, .btn {
+  font-family: var(--f-mono);
+  font-size: .84rem;
+  border: 1.5px solid var(--ink);
+  background: var(--paper);
+  color: var(--ink);
+  padding: .32rem .75rem;
+  border-radius: 999px;
+  cursor: pointer;
+}
+.chip[aria-pressed="true"] { background: var(--ink); color: var(--cream); }
+.chip .n { opacity: .6; margin-left: .25rem; }
+.actions { display: flex; gap: .5rem; flex-wrap: wrap; }
+.btn { border-radius: 4px; }
+.btn.flip { background: var(--juju); border-color: var(--juju); color: var(--paper); font-weight: 700; }
+.btn:hover, .chip:hover { box-shadow: 2px 2px 0 var(--ink); }
+
+/* ---------- mural ---------- */
+.board-section { padding-block: 2rem 1rem; }
+.section-head { display: flex; flex-wrap: wrap; align-items: baseline; gap: .4rem 1rem; margin-bottom: 1rem; }
+.section-head h2 {
+  font-family: var(--f-display);
+  font-weight: 400;
+  font-size: clamp(2rem, 4.5vw, 2.8rem);
+  line-height: 1.05;
+  margin: 0;
+  text-wrap: balance;
+}
+.section-head h2 em { color: var(--juju); }
+.section-head p { margin: 0; color: var(--ink-soft); max-width: 60ch; }
+.hint { font-family: var(--f-hand); font-size: 1.3rem; color: var(--ink-soft); }
+
+.cork {
+  position: relative;
+  border: 14px solid var(--wood);
+  border-radius: 6px;
+  box-shadow: inset 0 0 0 2px rgba(0,0,0,.25), inset 0 0 40px rgba(60,30,10,.45), 0 14px 30px rgba(42,32,23,.3);
+  background-color: var(--cork);
+  background-image:
+    radial-gradient(rgba(90,50,20,.35) 1px, transparent 1.5px),
+    radial-gradient(rgba(255,230,190,.25) 1px, transparent 1.5px),
+    radial-gradient(rgba(70,40,15,.25) 2px, transparent 2.6px);
+  background-size: 9px 9px, 13px 13px, 23px 23px;
+  background-position: 0 0, 4px 6px, 10px 3px;
+  padding: 2.2rem 1.6rem 1rem;
+  overflow: hidden;
+}
+.board {
+  columns: 250px;
+  column-gap: 26px;
+}
+.card {
+  --tilt: 0deg;
+  --dx: 0px;
+  --dy: 0px;
+  position: relative;
+  display: inline-block;
+  width: 100%;
+  margin: 0 0 30px;
+  break-inside: avoid;
+  transform: translate(var(--dx), var(--dy)) rotate(var(--tilt));
+  transition: transform .25s ease, box-shadow .25s ease;
+  cursor: pointer;
+  color: var(--ink);
+  text-align: left;
+  -webkit-user-select: none;
+  user-select: none;
+  box-shadow: 2px 6px 10px rgba(40,20,5,.35);
+}
+.card:hover { transform: translate(var(--dx), var(--dy)) rotate(0deg) scale(1.03); z-index: 5; box-shadow: 4px 12px 20px rgba(40,20,5,.4); }
+.card.dragging { transition: none; z-index: 50; box-shadow: 8px 20px 28px rgba(40,20,5,.45); cursor: grabbing; }
+.card.lifted { z-index: 4; }
+.can-drag .card { touch-action: none; }
+
+/* tachinha e fita */
+.pin {
+  position: absolute; top: -9px; left: 50%; width: 20px; height: 20px; margin-left: -10px;
+  border-radius: 50%;
+  background: radial-gradient(circle at 35% 30%, #ffffffcc 0 3px, transparent 4px), var(--pin, var(--string));
+  box-shadow: 1px 3px 3px rgba(0,0,0,.4);
+  z-index: 2;
+}
+.tape {
+  position: absolute; top: -12px; left: 50%; width: 92px; height: 24px; margin-left: -46px;
+  background: rgba(255,248,220,.65);
+  border-left: 1px dashed rgba(0,0,0,.08); border-right: 1px dashed rgba(0,0,0,.08);
+  transform: rotate(-3deg);
+  z-index: 2;
+}
+
+/* e-mail impresso */
+.email { background: var(--paper); padding: 1rem 1rem 1.1rem; }
+.mailhead {
+  font-family: var(--f-mono);
+  font-size: .74rem;
+  line-height: 1.45;
+  border: 1px solid rgba(42,32,23,.2);
+  border-radius: 4px;
+  padding: .4rem .55rem;
+  margin-bottom: .7rem;
+  background: #fff;
+}
+.mailhead div { white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.mailhead b { display: inline-block; min-width: 5.2em; }
+.who-rafa { color: var(--rafa); }
+.who-juju { color: var(--juju); }
+.who-joao { color: var(--rafa); }
+.who-vivina { color: var(--juju); }
+.card h3 {
+  font-family: var(--f-display);
+  font-weight: 400;
+  font-size: 1.45rem;
+  line-height: 1.1;
+  margin: 0 0 .35rem;
+  text-wrap: balance;
+}
+.card p { margin: 0; font-size: .95rem; }
+.email p { font-style: italic; }
+
+/* polaroid */
+.polaroid { background: #fff; padding: .7rem .7rem 1rem; }
+.polaroid img { display: block; width: 100%; height: auto; aspect-ratio: 4 / 3.3; object-fit: cover; filter: saturate(.9) contrast(1.02); pointer-events: none; }
+.polaroid .cap { font-family: var(--f-hand); font-size: 1.45rem; line-height: 1.1; margin-top: .55rem; }
+.polaroid .cap small { display: block; font-size: 1.05rem; color: var(--ink-soft); }
+
+/* post-it */
+.postit { background: var(--postit-y); padding: 1.3rem 1.1rem 1.2rem; box-shadow: 1px 8px 10px rgba(40,20,5,.3); }
+.postit.p { background: var(--postit-p); }
+.postit.b { background: var(--postit-b); }
+.postit.g { background: var(--postit-g); }
+.postit .big { font-family: var(--f-hand); font-size: 1.75rem; line-height: 1.12; font-weight: 700; }
+.postit .sign { font-family: var(--f-hand); font-size: 1.2rem; margin-top: .4rem; color: var(--ink-soft); }
+
+/* etiqueta de viagem */
+.tag {
+  background: var(--kraft);
+  padding: 1.1rem 1rem 1rem 2.4rem;
+  clip-path: polygon(14% 0, 100% 0, 100% 100%, 14% 100%, 0 50%);
+}
+.tag::before {
+  content: ""; position: absolute; left: 1.05rem; top: 50%; width: 12px; height: 12px; margin-top: -6px;
+  border-radius: 50%; background: var(--cork); box-shadow: inset 0 0 0 2px rgba(0,0,0,.25);
+}
+.tag .route { font-family: var(--f-mono); font-size: .78rem; letter-spacing: .1em; text-transform: uppercase; color: var(--ink-soft); margin-bottom: .2rem; }
+
+.board .card[hidden] { display: none !important; }
+.empty { font-family: var(--f-hand); font-size: 1.5rem; color: var(--paper); text-align: center; padding: 2rem 0; }
+
+/* ---------- linha do tempo ---------- */
+.timeline-section { padding-block: 2rem 2.5rem; }
+.tl-shell { position: relative; }
+.tl {
+  display: flex;
+  gap: 1.1rem;
+  overflow-x: auto;
+  scroll-snap-type: x mandatory;
+  padding: 2.4rem .4rem 1.2rem;
+  scrollbar-width: thin;
+  min-width: 0;
+}
+.tl::before {
+  content: ""; position: absolute; left: 0; right: 0; top: 1.55rem; height: 2px;
+  background: var(--string);
+  box-shadow: 0 1px 1px rgba(0,0,0,.2);
+}
+.tl-item {
+  flex: 0 0 200px;
+  scroll-snap-align: start;
+  position: relative;
+  background: var(--paper);
+  border: 1px solid rgba(42,32,23,.18);
+  padding: .8rem .8rem .9rem;
+  box-shadow: 2px 4px 0 rgba(42,32,23,.12);
+}
+.tl-item::before {
+  content: ""; position: absolute; top: -1.15rem; left: 50%; width: 2px; height: 1.15rem; background: var(--string);
+}
+.tl-item .num { font-family: var(--f-mono); font-size: .72rem; color: var(--ink-soft); font-variant-numeric: tabular-nums; }
+.tl-item .from { font-family: var(--f-mono); font-size: .8rem; font-weight: 700; }
+.tl-item .subj { font-family: var(--f-display); font-size: 1.3rem; line-height: 1.1; margin: .2rem 0 .35rem; }
+.tl-item .sent { font-family: var(--f-hand); font-size: 1.15rem; line-height: 1.1; color: var(--ink-soft); }
+.tl-item.final { background: var(--postit-y); }
+.tl-nav { display: flex; gap: .5rem; justify-content: flex-end; margin-top: .4rem; }
+
+/* ---------- rodapé ---------- */
+footer {
+  background: var(--wood);
+  color: var(--cream);
+  padding-block: 2rem calc(2rem + env(safe-area-inset-bottom, 0px));
+  font-size: .92rem;
+}
+footer .wrap { display: grid; grid-template-columns: minmax(0, 1.2fr) minmax(0, 1fr); gap: 1.5rem 2.5rem; }
+footer h2 { font-family: var(--f-display); font-weight: 400; font-size: 1.6rem; margin: 0 0 .4rem; }
+footer p { margin: 0 0 .5rem; max-width: 62ch; }
+footer label { font-family: var(--f-mono); font-size: .8rem; letter-spacing: .1em; text-transform: uppercase; display: block; margin-bottom: .35rem; color: var(--kraft); }
+footer input {
+  width: 100%;
+  font-family: var(--f-hand);
+  font-size: 1.6rem;
+  background: transparent;
+  color: var(--cream);
+  border: 0;
+  border-bottom: 2px dashed var(--kraft);
+  padding: .1rem 0;
+}
+footer input::placeholder { color: rgba(251,246,232,.5); }
+
+/* ---------- modal ---------- */
+dialog.memory {
+  width: min(680px, calc(100vw - 32px));
+  max-height: calc(100dvh - 40px);
+  border: 0;
+  padding: 0;
+  background: var(--paper);
+  color: var(--ink);
+  box-shadow: 0 30px 60px rgba(0,0,0,.45);
+  overflow: auto;
+}
+dialog.memory::backdrop { background: rgba(42,25,10,.62); }
+.m-inner { padding: 1.6rem 1.6rem 1.8rem; }
+.m-top { display: flex; justify-content: space-between; align-items: flex-start; gap: 1rem; }
+.m-tags { display: flex; flex-wrap: wrap; gap: .35rem; }
+.m-tag { font-family: var(--f-mono); font-size: .72rem; letter-spacing: .08em; text-transform: uppercase; background: var(--mustard); padding: .12rem .5rem; }
+.m-close { font-family: var(--f-mono); font-size: .85rem; background: transparent; border: 1.5px solid var(--ink); color: var(--ink); padding: .25rem .6rem; border-radius: 4px; cursor: pointer; }
+.memory h2 { font-family: var(--f-display); font-weight: 400; font-size: clamp(2rem, 6vw, 2.6rem); line-height: 1.05; margin: .8rem 0 .5rem; text-wrap: balance; }
+.memory .ctx { color: var(--ink-soft); margin: 0 0 1.2rem; max-width: 62ch; }
+.memory img { width: 100%; height: auto; max-height: 300px; object-fit: cover; margin-bottom: 1.2rem; }
+.memory figure { margin: 0 0 1.1rem; padding: .9rem 1rem; border-left: 4px solid var(--mustard); background: var(--cream); }
+.memory figure.rafa, .memory figure.joao { border-color: var(--rafa); }
+.memory figure.juju, .memory figure.vivina { border-color: var(--juju); }
+.memory blockquote { margin: 0; font-size: 1.05rem; font-style: italic; white-space: pre-line; }
+.memory figcaption { font-family: var(--f-mono); font-size: .78rem; margin-top: .55rem; color: var(--ink-soft); }
+.memory .m-nav { display: flex; justify-content: space-between; gap: .5rem; margin-top: 1.2rem; }
+
+/* ---------- virar o livro ---------- */
+main { transform-origin: 50% 30vh; }
+.turn-out { animation: turnOut .38s ease-in forwards; }
+.turn-in { animation: turnIn .42s ease-out; }
+@keyframes turnOut { to { transform: rotate(90deg) scale(.85); opacity: 0; } }
+@keyframes turnIn { from { transform: rotate(-90deg) scale(.85); opacity: 0; } to { transform: none; opacity: 1; } }
+
+@media (max-width: 860px) {
+  .hero .wrap { grid-template-columns: minmax(0, 1fr); gap: 2rem; }
+  .cover { max-width: 420px; }
+  footer .wrap { grid-template-columns: minmax(0, 1fr); }
+}
+@media (max-width: 520px) {
+  .cork { border-width: 9px; padding: 1.8rem .9rem .4rem; }
+  .board { columns: 1; }
+  .controls .wrap { justify-content: flex-start; padding-block: .55rem; }
+  .chips { flex-wrap: nowrap; overflow-x: auto; width: 100%; padding-bottom: .2rem; scrollbar-width: none; }
+  .chip { flex: 0 0 auto; }
+  .m-inner { padding: 1.2rem 1.1rem 1.4rem; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .card, .card:hover { transition: none; }
+  .turn-out, .turn-in { animation: none; }
+}
+</style>
+</head>
+<body>
+
+<header class="hero">
+  <div class="wrap">
+    <div class="cover">
+      <svg class="clip" viewBox="0 0 34 78" aria-hidden="true"><path d="M10 70 V14 a7 7 0 0 1 14 0 V60 a4 4 0 0 1 -8 0 V20" fill="none" stroke="#6b6b6b" stroke-width="2.4" stroke-linecap="round"/></svg>
+      <p class="eyebrow" id="cover-eyebrow">Quadro de memórias</p>
+      <h1>nós <span class="four">4</span></h1>
+      <div class="labels">
+        <span class="label">João Anzanello Carrascoza</span>
+        <span class="label dark">Vivina de Assis Viana</span>
+        <span class="label ill">Ilustrações · Christiane Costa</span>
+      </div>
+    </div>
+    <div class="hero-text">
+      <div class="subject-line"><b>Assunto:</b> <span id="hero-subject">Rafa e Juju ♥</span></div>
+      <p class="lead" id="hero-lead"></p>
+      <svg class="distance" id="distance" viewBox="0 0 620 150" role="img" aria-labelledby="dist-title">
+        <title id="dist-title">São Paulo e Athens, na Georgia, ficam a cerca de oito mil quilômetros de distância.</title>
+        <path id="arc" d="M60 112 Q310 -20 560 112" fill="none" stroke="#2a2017" stroke-width="2.2" stroke-dasharray="7 7"/>
+        <circle cx="60" cy="112" r="8" fill="#b5432c"/>
+        <circle cx="560" cy="112" r="8" fill="#2c5a74"/>
+        <text x="60" y="140" text-anchor="middle" font-size="15" font-weight="700">São Paulo</text>
+        <text x="560" y="140" text-anchor="middle" font-size="15" font-weight="700">Athens, GA</text>
+        <text class="hand" x="310" y="74" text-anchor="middle">≈ 8 mil km · 1 hora de fuso</text>
+        <g id="plane" aria-hidden="true">
+          <path d="M-14 -2 L4 -2 L12 -9 L16 -9 L11 -2 L16 -2 L19 -6 L21 -6 L19 0 L21 6 L19 6 L16 2 L11 2 L16 9 L12 9 L4 2 L-14 2 Q-17 0 -14 -2 Z" fill="#2a2017"/>
+        </g>
+      </svg>
+    </div>
+  </div>
+</header>
+
+<nav class="controls" aria-label="Controles do mural">
+  <div class="wrap">
+    <div class="chips" id="chips" role="group" aria-label="Filtrar memórias por tema"></div>
+    <div class="actions">
+      <button class="btn" id="shuffle" type="button">Reorganizar o mural</button>
+      <button class="btn flip" id="flip" type="button">Vire o livro ↻</button>
+    </div>
+  </div>
+</nav>
+
+<main id="main">
+  <section class="board-section wrap" aria-labelledby="board-title">
+    <div class="section-head">
+      <h2 id="board-title"></h2>
+      <p id="board-sub"></p>
+      <span class="hint" id="hint">Clique num papel para ler o trecho do livro. Arraste para mudar de lugar.</span>
+    </div>
+    <div class="cork">
+      <div class="board" id="board"></div>
+      <p class="empty" id="empty" hidden>Nenhuma memória com esse tema neste lado do livro.</p>
+    </div>
+  </section>
+
+  <section class="timeline-section wrap" aria-labelledby="tl-title">
+    <div class="section-head">
+      <h2 id="tl-title"></h2>
+      <p id="tl-sub"></p>
+    </div>
+    <div class="tl-shell">
+      <div class="tl" id="tl" tabindex="0" aria-label="Linha do tempo, role para os lados"></div>
+    </div>
+    <div class="tl-nav">
+      <button class="btn" id="tl-prev" type="button" aria-label="E-mails anteriores">← anteriores</button>
+      <button class="btn" id="tl-next" type="button" aria-label="Próximos e-mails">próximos →</button>
+    </div>
+  </section>
+</main>
+
+<footer>
+  <div class="wrap">
+    <div>
+      <h2>Sobre o livro</h2>
+      <p><i>Nós 4</i> tem duas capas e dois sentidos de leitura. De um lado, os e-mails de Rafa e Juju, dois amigos de 13 anos separados pela mudança da família de Rafa para os Estados Unidos. Virando o livro, os e-mails reais de João e Vivina enquanto escreviam essa história, de 2009 a 2012.</p>
+      <p>CARRASCOZA, João Anzanello; VIANA, Vivina de Assis. <i>Nós 4</i>. Ilustrações de Christiane Costa. Belo Horizonte: Autêntica, 2014. As imagens do mural são colagens de Christiane Costa reproduzidas do livro.</p>
+    </div>
+    <div>
+      <label for="autor">Trabalho de</label>
+      <input id="autor" type="text" placeholder="seu nome e turma" autocomplete="off">
+      <p style="margin-top:.8rem">Atividade 3 · Quadro de memórias do livro em forma digital · apresentação em 01/12</p>
+    </div>
+  </div>
+</footer>
+
+<dialog class="memory" id="dlg" aria-labelledby="m-title">
+  <div class="m-inner">
+    <div class="m-top">
+      <div class="m-tags" id="m-tags"></div>
+      <button class="m-close" id="m-close" type="button">Fechar ✕</button>
+    </div>
+    <h2 id="m-title"></h2>
+    <p class="ctx" id="m-ctx"></p>
+    <div id="m-img"></div>
+    <div id="m-quotes"></div>
+    <div class="m-nav">
+      <button class="btn" id="m-prev" type="button">← memória anterior</button>
+      <button class="btn" id="m-next" type="button">próxima memória →</button>
+    </div>
+  </div>
+</dialog>
+
+<script>
+/* ===== Dados: memórias tiradas do livro (citações literais, com a grafia dos personagens) ===== */
+const TEMAS = {
+  amor: "Amor & saudade",
+  familia: "Família",
+  escola: "Escola & palavras",
+  lugares: "Lugares",
+  cultura: "Música, livros & esporte"
+};
+
+const SIDES = {
+  rj: {
+    subject: "Rafa e Juju ♥",
+    eyebrow: "Quadro de memórias",
+    lead: "Rafa se muda de São Paulo para Athens, na Georgia, e no terceiro dia já escreve para Juju. Os dois têm 13 anos e moravam um na frente do outro. Por e-mail, falam de saudade, de bicicleta, de palavras, de pais e mães, e vão descobrindo que gostam um do outro.",
+    boardTitle: "As memórias de <em>Rafa & Juju</em>",
+    boardSub: "Os momentos que os dois lembram, contam e guardam no “testamentinho”.",
+    tlTitle: "Os 24 e-mails, na ordem do livro",
+    tlSub: "Repare no campo “Enviada”: em vez da data, cada um escreve como está se sentindo."
+  },
+  jv: {
+    subject: "João e Vivina ♥",
+    eyebrow: "O outro lado do livro",
+    lead: "Virando o livro, aparecem os e-mails de verdade entre os dois autores. João escreve o Rafa, Vivina escreve a Juju. Entre 2009 e 2012, no meio de viagens, perdas, lançamentos e atrasos, eles criam a história e uma amizade cada vez maior.",
+    boardTitle: "As memórias de <em>João & Vivina</em>",
+    boardSub: "Como o livro foi escrito a quatro mãos, um e-mail de cada vez.",
+    tlTitle: "Do primeiro e-mail ao livro pronto",
+    tlSub: "Datas reais dos e-mails trocados pelos autores."
+  }
+};
+
+const MEMS = [
+  // ---------------- Rafa & Juju ----------------
+  { id: "primeiro-email", side: "rj", kind: "email", temas: ["amor"],
+    title: "O primeiro e-mail",
+    short: "“Gostar é uma coisa que nunca acaba.”",
+    ctx: "Três dias depois de chegar aos Estados Unidos, Rafa pede ao pai para instalar o computador só para escrever para Juju.",
+    quotes: [
+      { who: "Rafa", subj: "Saudade", text: "A gente vivia tão pertinho um do outro aí, né? E agora tem um mundaréu de coisas entre nós. Países, florestas, rios, mares..." },
+      { who: "Rafa", subj: "Saudade", text: "Então, Juju, esse e-mail é só pra dizer q, mesmo estando longe, eu vou gostar sempre de vc. Sempre. Não importa se a gente crescer e nunca mais se encontrar. Gostar é uma coisa que nunca acaba." }
+    ] },
+  { id: "assovio", side: "rj", kind: "postit", color: "y", temas: ["amor"],
+    title: "O assovio",
+    short: "Cadê seu assovio, Rafa?",
+    sign: "— Tá ouvindo meu assovio, Juju?",
+    ctx: "Rafa chamava Juju assoviando da calçada, parado na bicicleta. O assovio vira o sinal dos dois no livro inteiro.",
+    quotes: [
+      { who: "Juju", subj: "Saudade também", text: "outra hora te queria aqui, na nossa rua, parando a bicicleta na calçada, me chamando com um assovio." },
+      { who: "Juju", subj: "Saudade também", text: "– Nem o assovio, né, pai? – perguntei, pensando q ia conseguir segurar o choro.\nCadê seu assovio, Rafa?" },
+      { who: "Rafa", subj: "Re: Saudade também", text: "Tá ouvindo o meu assovio, Juju?\nDiga q sim!" }
+    ] },
+  { id: "despedida", side: "rj", kind: "polaroid", img: "assets/juju-rafa.jpg", temas: ["amor"],
+    title: "O abraço da despedida",
+    cap: "Da altura do coração",
+    ctx: "No dia da mudança, os dois se abraçam. Ele lembra do cheiro do xampu dela; ela, do beijo que deu no peito dele.",
+    quotes: [
+      { who: "Rafa", subj: "Re: Saudade também", text: "Eu senti o seu coração batendo pertinho do meu, senti o cheiro de xampu do seu cabelo, senti q vc queria ficar ali a vida toda. E eu também." },
+      { who: "Juju", subj: "Adeus, Corpus Christi!", text: "Na hora da despedida, qdo a gente se abraçou, dei um bjo em seu peito, vc sentiu? Lá onde seu coração batia. Onde eu alcançava. Sou da altura do seu coração, Rafa. Altura certinha." }
+    ] },
+  { id: "treze-athens", side: "rj", kind: "tag", temas: ["lugares"],
+    route: "SÃO PAULO → ATHENS, GA",
+    title: "Treze Athens",
+    short: "Juju descobre que existem treze cidades com esse nome nos EUA.",
+    ctx: "Juju pesquisa na internet e não sabe em qual delas Rafa está. Ele mora em Athens, na Georgia, perto de Atlanta.",
+    quotes: [
+      { who: "Juju", subj: "Saudade também", text: "Descobri q existem treze cidades com esse nome aí nos Estados Unidos. Vc acredita, Rafa? Treze Athens! Uma no Alabama, outra em Ohio, outra em Indiana, outra na Luisiana, outras sei lá onde. Treze!!!" },
+      { who: "Rafa", subj: "Re: Saudade também", text: "Mas vc taí, em SP, e eu tô aqui, na Georgia." }
+    ] },
+  { id: "ibirapuera", side: "rj", kind: "polaroid", img: "assets/bicicleta.jpg", temas: ["familia", "lugares"],
+    title: "Bicicleta no Ibirapuera",
+    cap: "Domingo no Ibirapuera",
+    ctx: "Andar de bicicleta era o programa dos dois. Com Rafa longe, é o pai de Juju quem pega a bicicleta enferrujada para animar a filha.",
+    quotes: [
+      { who: "Juju", subj: "Saudade também", text: "– Pegue a bicicleta, filha. Também vou pegar a minha, ela deve estar meio enferrujada, mas vamos lá pro Ibirapuera dar umas voltas pra vc se distrair. Apesar de q o primeiro amor a gente nunca esquece..." },
+      { who: "Juju", subj: "Dear! Dear!", text: "Meu pai e eu de bicicleta, no Ibirapuera, olha aí. Tá vendo? Se vc contemplar bem contempladinho, vai ver que tô pensando em vc." }
+    ] },
+  { id: "carnaval", side: "rj", kind: "email", temas: ["amor"],
+    title: "O sábado de Carnaval na chuva",
+    short: "Rafa carregou Juju debaixo do temporal e ficou uma semana com torcicolo.",
+    ctx: "A lembrança mais forte dos dois. O livro termina justamente com outro Carnaval chegando.",
+    quotes: [
+      { who: "Juju", subj: "Me ajuda!", text: "Mas foi legal, não foi? Nunca imaginei q vc desse conta de me carregar. Nem q ser carregada na chuva fosse tão bom." },
+      { who: "Rafa", subj: "Day after e a saudade batendo", text: "Fiquei uma semana com torcicolo! Vc se segurava no meu pescoço com tanta força, Juju! Até hoje acho q não era medo de cair, não..." },
+      { who: "Juju", subj: "Re: Day after e a saudade batendo", text: "Naquele sábado de Carnaval, em nenhum momento tive medo de cair! Meu medo era outro, adivinha!" }
+    ] },
+  { id: "longe-perto", side: "rj", kind: "postit", color: "b", temas: ["amor", "escola"],
+    title: "Ir longe pra ver de perto",
+    short: "Às vezes, a gente precisa ir longe pra ver de perto.",
+    sign: "— Rafa",
+    ctx: "Juju acha a frase tão bonita que diz que Rafa parece um poeta.",
+    quotes: [
+      { who: "Rafa", subj: "Re: Adeus, Corpus Christi!", text: "Acho q eu sempre pensei isso de vc, mas nunca te disse. Na verdade, eu nem sabia. Às vezes, a gente precisa ir longe pra ver de perto. Precisa de silêncio pra encontrar as palavras. E tem palavras q a gente não encontra nunca." },
+      { who: "Juju", subj: "Me ajuda!", text: "Acredito – e acho lindo! – qdo vc diz q a gente precisa ir longe pra ver de perto. Parece um poeta." }
+    ] },
+  { id: "latim", side: "rj", kind: "email", temas: ["escola", "familia"],
+    title: "Corpus Christi e o latim",
+    short: "O pai de Juju resolve ensinar as cinco declinações do latim no feriado.",
+    ctx: "Juju foge para a rua inventando uma dor de cabeça. Do pai, ela guarda a palavra preferida dele: “precursor”.",
+    quotes: [
+      { who: "Juju", subj: "Adeus, Corpus Christi!", text: "Meu pai gosta dessa palavra, “precursor”. Significa “o q vem antes”, você deve saber, aposto!" },
+      { who: "Juju", subj: "Adeus, Corpus Christi!", text: "Ele disse q Corpus Christi significa “Corpo de Cristo”. Até aí, tudo bem, eu sabia, todo mundo sabe, não sabe? Mas aí, ele começou a falar em declinação, pode?" },
+      { who: "Rafa", subj: "Re: Adeus, Corpus Christi!", text: "Pra mim, vc sempre foi “precursora” de coisas boas." }
+    ] },
+  { id: "understand", side: "rj", kind: "postit", color: "g", temas: ["escola", "familia"],
+    title: "To understand",
+    short: "under = debaixo. Para entender, é preciso se pôr abaixo.",
+    sign: "— o pai do Rafa",
+    ctx: "O pai de Rafa, professor de Comunicação, gosta de ir à raiz das palavras. Daí vem a conversa sobre ser humilde.",
+    quotes: [
+      { who: "Rafa", subj: "Re: Adeus, Corpus Christi!", text: "– Under é um prefixo e significa “debaixo” – disse ele. – Isso quer dizer que vc precisa se pôr abaixo de uma coisa pra entendê-la.\n– Então, a gente precisa ser humilde pra entender, é isso? – perguntou minha mãe, com aquele jeitinho dela." },
+      { who: "Rafa", subj: "Re: Adeus, Corpus Christi!", text: "Quem é humilde tem os pés no chão, não quer ser maior q ninguém, aceita a sua própria condição." }
+    ] },
+  { id: "levantadora", side: "rj", kind: "email", temas: ["escola"],
+    title: "A rainha das levantadoras",
+    short: "A menina mais baixinha do time vira a melhor levantadora da escola.",
+    ctx: "Rafa admira o jeito de Juju jogar vôlei. Ela responde que gosta de mandar a bola “bem no meio da rede”.",
+    quotes: [
+      { who: "Rafa", subj: "Re: Adeus, Corpus Christi!", text: "Com a sua altura, vc era uma tampinha no meio das outras jogadoras. E não é q se tornou a melhor levantadora da escola?" },
+      { who: "Juju", subj: "Bem no meio da rede!", text: "Adoro, sim, ser levantadora, só q do meu jeito! E meu jeito é ajeitar a bola do jeito q ninguém espera. Mandar pra onde ninguém imagina." }
+    ] },
+  { id: "arvores", side: "rj", kind: "tag", temas: ["escola", "lugares"],
+    route: "NOSSA RUA · SÃO PAULO",
+    title: "As árvores da nossa rua",
+    short: "Três ipês, um flamboyant, dois hibiscos, quatro amendoeiras.",
+    ctx: "Os nomes das árvores eles aprenderam com a mãe de Rafa. Depois Rafa manda nomes científicos trocados para pregar uma peça em Juju.",
+    quotes: [
+      { who: "Juju", subj: "Adeus, Corpus Christi!", text: "Nossa rua tem três ipês, um flamboyant, dois hibiscos, quatro amendoeiras, lembra? Aprendemos esses nomes com sua mãe, q não entende só de abraço." },
+      { who: "Juju", subj: "Me ajuda!", text: "Na “minha” internet, é tudo diferente. Citrus sinensis é laranja, Plinia trunciflora é jabuticaba e Ficus carica é figueira!!!" },
+      { who: "Rafa", subj: "Re: Me ajuda!", text: "Coloquei os nomes errados pra te enganar. [...] Eu sabia q vc ia procurar na internet." }
+    ] },
+  { id: "formigueiro", side: "rj", kind: "postit", color: "p", temas: ["escola"],
+    title: "O formigueiro da Feira de Ciências",
+    short: "Pena q a rainha morreu, né?",
+    sign: "— Atta ssp., a saúva",
+    ctx: "Um trabalho de escola que deu errado e virou piada entre os dois.",
+    quotes: [
+      { who: "Rafa", subj: "Day after e a saudade batendo", text: "Aliás, lembra daquele formigueiro q nós fizemos pra Feira de Ciências? Pena q a rainha morreu, né?" },
+      { who: "Juju", subj: "Re: Day after e a saudade batendo", text: "Aquela rainha acabou com a nossa vida, morrendo antes da hora. Custava esperar o professor dar nossa nota? Depois daquele dia, nunca mais confiei em rainhas, e vc?" }
+    ] },
+  { id: "basquete", side: "rj", kind: "polaroid", img: "assets/basquete.jpg", temas: ["cultura", "lugares"],
+    title: "O jogo do Atlanta Hawks",
+    cap: "Primeiro jogo numa arena",
+    ctx: "Rafa grita tanto que fica gripado. Depois conta a Juju a história do basquete, que o primo dela, Nando, adora.",
+    quotes: [
+      { who: "Rafa", subj: "Re: Me ajuda!", text: "Ontem à noite fui ver o primeiro jogo do Atlanta Hawks, a temporada tá começando... Torci e gritei tanto q acordei assim." },
+      { who: "Rafa", subj: "Day after e a saudade batendo", text: "Esse professor, um tal de James Naismith, pegou um cesto de pêssego e pendurou no alto de uma parede pros jogadores acertarem a bola. Legal, né?" },
+      { who: "Juju", subj: "Re: Re: Me ajuda!", text: "Se vc tivesse tido juízo, gritava menos no jogo... Agora, olhaí o resultado!" }
+    ] },
+  { id: "signos", side: "rj", kind: "postit", color: "y", temas: ["amor"],
+    title: "Leão e Touro",
+    short: "Juju é de Leão. Rafa é de Touro.",
+    sign: "— Panthera leo & Bos taurus",
+    ctx: "A amiga Duda só fala de signos. Rafa descobre o de Juju pela data do aniversário.",
+    quotes: [
+      { who: "Rafa", subj: "Day after e a saudade batendo", text: "Sei a data do seu aniversário e pronto! Vc é de Leão. [...] Os leoninos são muuuuuuito orgulhosos... Mas tb criativos e generosos. Vc é! Eu sempre achei... E nunca disse!" },
+      { who: "Rafa", subj: "Abacaxi", text: "Panthera leo é leão. O seu signo. Bos taurus: boi. O meu signo. Mas não exatamente, pq boi é uma coisa e touro é outra. Touro é mais forte, se bem q eu me sinto tão frágil, às vezes…" }
+    ] },
+  { id: "porta", side: "rj", kind: "email", temas: ["familia"],
+    title: "A porta fechada",
+    short: "Os pais de Juju se separaram, e ela não consegue falar disso.",
+    ctx: "É o conflito mais difícil da história. Rafa ajuda Juju a olhar a mãe com mais paciência e humildade.",
+    quotes: [
+      { who: "Juju", subj: "Me ajuda!", text: "Não sei te responder, Rafa. Sabe uma porta fechada? Vc precisa entrar e a chave sumiu, sabe? Pra te falar a verdade, eu tava com medo de q vc me fizesse essa pergunta." },
+      { who: "Rafa", subj: "Day after e a saudade batendo", text: "Não fique assim pq seus pais se separaram. Pensa q sua mãe gosta de viver longe de vc? Ela também deve sofrer, Juju. A porta não tá fechada, não, pra nenhuma das duas! A chave é gostarmos das pessoas do jeito q elas são." }
+    ] },
+  { id: "lapis-mae", side: "rj", kind: "postit", color: "p", temas: ["familia"],
+    title: "O lápis da mãe",
+    short: "Na hora de ir embora, ela me deu um lápis.",
+    sign: "— Juju",
+    ctx: "Depois de muita raiva, Juju lancha na casa nova da mãe. O presente pequeno mostra que as duas estão se reaproximando.",
+    quotes: [
+      { who: "Juju", subj: "Dear! Dear!", text: "Não tenho chorado por causa da minha mãe, tô me acostumando. Outro dia, lanchei na casa dela. Eu ainda não tinha ido lá, a casa tem o jeito dela, flor pra todo lado. Na hora de ir embora, eu ia entrando no metrô, ela me deu um lápis." },
+      { who: "Juju", subj: "Bem no meio da rede!", text: "Outro dia, minha mãe abraçou meu pai. Eles pensaram q eu não tava vendo. Abraço calmo, de amigos. [...] Parecia q o abraço era endereçado a mim, igual e-mail." }
+    ] },
+  { id: "rem", side: "rj", kind: "tag", temas: ["cultura"],
+    route: "R.E.M. · ATHENS, GEORGIA",
+    title: "Life is bigger",
+    short: "As músicas do R.E.M., banda de Athens que o pai de Rafa adora.",
+    ctx: "Primeiro Rafa acha “velharia”. Depois usa as letras para consolar Juju.",
+    quotes: [
+      { who: "Rafa", subj: "Day after e a saudade batendo", text: "Me deu vontade de cantar “Losing My Religion”, do R.E.M. [...]\nLife is bigger\nIt’s bigger than you.\nPois é, a vida é maior q eu, q vc, maior q tudo, Juju." },
+      { who: "Rafa", subj: "Abacaxi", text: "Ontem, descobri outra famosa do R.E.M., “Everybody Hurts”. “Todo mundo se machuca”. Então, pq ter medo, Juju? Depois a gente sara…" }
+    ] },
+  { id: "love-lemon", side: "rj", kind: "postit", color: "g", temas: ["amor", "escola"],
+    title: "Love, lemon e abacaxi",
+    short: "Love! Love! Love!",
+    sign: "— a baixinha azeda",
+    ctx: "Rafa ensina que nos EUA se termina a mensagem com “love”. Juju adora e passa a usar em tudo. Ele a chama de “lemon”, a baixinha azeda.",
+    quotes: [
+      { who: "Rafa", subj: "Abacaxi", text: "Aqui, nos States, qdo as pessoas curtem uma coisa, elas não dizem apenas eu gosto disso ou daquilo. Elas dizem I love. É mto mais forte!" },
+      { who: "Rafa", subj: "Abacaxi", text: "Sua fruta favorita só podia ser abacaxi: qdo dá pra ser azedo… Outro dia, descobri q tudo q é abacaxi pros americanos, eles dizem q é lemon." },
+      { who: "Juju", subj: "Love!!!", text: "Love! Love! Love!\nAdorei esse love q vc disse q seu pai disse q usam direto aí nos States." }
+    ] },
+  { id: "testamentinho", side: "rj", kind: "polaroid", img: "assets/mapa-lapis.jpg", temas: ["amor"],
+    title: "O testamentinho",
+    cap: "Lápis do mundo inteiro",
+    ctx: "Juju coleciona lápis de vários lugares. Ela propõe um testamento só dos dois, e Rafa diz que o dele está cheio das alegrias que viveram juntos.",
+    quotes: [
+      { who: "Juju", subj: "Love!!!", text: "Vamos fazer um testamento, Rafa? Um só, pra nós dois. Juntamos nossos CDs, bicicletas, e-mails, tudo." },
+      { who: "Rafa", subj: "Testamentinho", text: "De q adianta um testamento enorme, só com casas, carros, roupas? O meu testamentinho tá cheio de alegrias q vivemos juntos!" },
+      { who: "Rafa", subj: "Re: Descolorirá!", text: "Consegui aqui, numa lojinha no centro de Athens, uns lápis do Mickey [...] Q importa se vc não é boa de desenho? Vc sabe me colorir com as suas palavras." }
+    ] },
+  { id: "oca", side: "rj", kind: "tag", temas: ["cultura", "lugares"],
+    route: "OCA · IBIRAPUERA",
+    title: "A Sinfônica na Oca",
+    short: "Um concerto de graça que os dois encontraram por acaso.",
+    ctx: "Em Athens, um concerto ao ar livre faz Rafa lembrar desse dia em São Paulo.",
+    quotes: [
+      { who: "Rafa", subj: "Testamentinho", text: "Estávamos lá passeando e, de repente, qdo chegamos perto da Oca, vimos a multidão. Nem sabíamos o q tava acontecendo. Foi muita sorte a nossa dar de cara com a Sinfônica de São Paulo." },
+      { who: "Rafa", subj: "Testamentinho", text: "Q alegria viver momentos assim, não é, Juju? A gente devia agradecer todos os dias essas coisas lindas. São elas q nos tornam ricos!" }
+    ] },
+  { id: "scliar", side: "rj", kind: "email", temas: ["cultura", "escola"],
+    title: "Chorar de beleza",
+    short: "Uma história só pra mim, de Moacyr Scliar, fez os dois chorarem.",
+    ctx: "Juju vê no Facebook que Moacyr Scliar morreu e lembra do livro que leram na escola.",
+    quotes: [
+      { who: "Rafa", subj: "Testamentinho", text: "Eu não sabia q um livro, de tão bonito, podia fazer a gente chorar. Aprendi naquele dia, qdo acabamos de ler. Essa descoberta tá no meu testamento." },
+      { who: "Juju", subj: "Dear! Dear!", text: "A gente chorou de achar bonito. Isso aí, Rafa. Não foi de tristeza, foi de beleza." }
+    ] },
+  { id: "aquarela", side: "rj", kind: "postit", color: "y", temas: ["cultura"],
+    title: "Aquarela",
+    short: "Numa folha qualquer eu desenho um sol amarelo…",
+    sign: "— Toquinho",
+    ctx: "Rafa lembra que Juju cantava essa música. Ela descobre o final da letra e pergunta se o mundo vai descolorir.",
+    quotes: [
+      { who: "Rafa", subj: "Testamentinho", text: "Numa folha qualquer\nEu desenho um sol amarelo\nE com cinco ou seis retas\nÉ fácil fazer um castelo..." },
+      { who: "Juju", subj: "Descolorirá!", text: "Rafa, com tantos lápis, o mundo descolorirá?" },
+      { who: "Rafa", subj: "Re: Descolorirá!", text: "Juju, não deixe o nosso mundo descolorir..." }
+    ] },
+  { id: "contemplar", side: "rj", kind: "email", temas: ["amor", "cultura"],
+    title: "Olhar e contemplar",
+    short: "“Os olhos dos seus olhos”, um verso de Fernando Pessoa.",
+    ctx: "Juju explica a diferença entre olhar e contemplar. Rafa lembra do poema que leram na biblioteca do pai dele.",
+    quotes: [
+      { who: "Juju", subj: "Dear! Dear!", text: "Olhar, a gente olha depressa, não tem graça. Contemplar é diferente, demora. Mais legal. Igual pensar e meditar." },
+      { who: "Rafa", subj: "Re: Descolorirá!", text: "Sempre admirei seu jeito de ver as coisas. É uma coisa só sua, parece q vc vê o mundo não só com os olhos, mas com os olhos dos seus olhos!" }
+    ] },
+  { id: "et", side: "rj", kind: "polaroid", img: "assets/juju-laptop.jpg", temas: ["cultura", "amor"],
+    title: "As bicicletas voando",
+    cap: "Voar de bicicleta, igual no ET",
+    ctx: "Juju tem medo de altura e nunca andou de avião, mas de voo de bicicleta ela não tem medo nenhum.",
+    quotes: [
+      { who: "Juju", subj: "Dear! Dear!", text: "Lembra do ET? As bicicletas voavam, lembra? Era lindo! Ah, Rafa, de voo de bicicleta não tenho medo nenhum!" },
+      { who: "Rafa", subj: "Re: Descolorirá!", text: "Lá do alto, a gente ia desenhar um sol amarelo, a gente ia colocar mais azul no céu com os seus lápis, Juju! A gente não ia deixar nada descolorir." }
+    ] },
+  { id: "collie", side: "rj", kind: "postit", color: "b", temas: ["amor", "lugares"],
+    title: "Os amigos de Athens",
+    short: "John, Antonio e… a Collie.",
+    sign: "— e um pouquinho de ciúme",
+    ctx: "Rafa manda fotos dos amigos novos da escola. Juju fica de olho na Collie, a americana sardenta.",
+    quotes: [
+      { who: "Rafa", subj: "Re: Love!!!", text: "na primeira foto, sou eu e o John, meu vizinho. Na segunda, tô entre o Antonio, de Porto Rico, e a Collie, americana de Athens mesmo." },
+      { who: "Juju", subj: "Dear! Dear!", text: "Vc começar a gostar dessa Collie. Não posso nem pensar, Rafa. [...] Mesmo de longe, vou ficar de olho, juro!" },
+      { who: "Rafa", subj: "Re: Descolorirá!", text: "Aliás, nada de ciúme da Collie, hein! [...] a Collie não tem os olhos dos seus olhos!" }
+    ] },
+  { id: "lancamento", side: "rj", kind: "email", temas: ["familia", "cultura"],
+    title: "O lançamento do livro",
+    short: "O pai de Juju reencontra um amigo de escola: o escritor João Carrascoza.",
+    ctx: "É aqui que as duas histórias se cruzam: o autor do livro aparece dentro da história de Rafa e Juju.",
+    quotes: [
+      { who: "Juju", subj: "A vida, aqui e agora!", text: "– Juju, Juju! Esse é o João, meu amigo! Q coincidência, filha!" },
+      { who: "Juju", subj: "A vida, aqui e agora!", text: "– Essa é uma das grandes surpresas da noite! Como é q vc foi sumir assim, desse jeito, cara? Até parece q o mundo é grande!" },
+      { who: "Juju", subj: "A vida, aqui e agora!", text: "Agora, ele tá indo visitar a irmã, “uma pessoa que conhece o livro da gente sem precisar abrir”, ele diz. Fiquei um tempão pensando nisso, achei lindo. Será q a gente é assim, Rafa?" }
+    ] },
+  { id: "abraco-mae", side: "rj", kind: "email", temas: ["familia"],
+    title: "O abraço inesperado",
+    short: "A mãe de Rafa fica doente, e ele a abraça sem ela esperar.",
+    ctx: "Rafa usa o que aprendeu com “to understand” e com Juju. Ela responde pedindo mais abraços.",
+    quotes: [
+      { who: "Rafa", subj: "Re: A vida, aqui e agora!", text: "Então, lembrei do verbo to understand e aí, de repente, dei um abraço nela! Um abraço inesperado pra ela, e pra mim tb! Vc sabe, Juju, minha mãe conhece o meu livro sem precisar abrir..." },
+      { who: "Juju", subj: "Bem no meio da rede!", text: "Dê outros, Rafa. Dê muitos, inesperados e esperados. Do you understand?" }
+    ] },
+  { id: "ana-pedro", side: "rj", kind: "tag", temas: ["cultura"],
+    route: "LIVRO EMPRESTADO · VIA CORREIO",
+    title: "Ana e Pedro",
+    short: "Um livro de cartas entre uma menina de SP e um garoto de BH.",
+    ctx: "Ana e Pedro existe de verdade: foi escrito por Vivina de Assis Viana, a autora da Juju, junto com Ronald Claver.",
+    quotes: [
+      { who: "Rafa", subj: "Re: A vida, aqui e agora!", text: "E olha só, outra coincidência, Juju! A história é bem parecida com a nossa: é uma troca de cartas entre uma menina, Ana, e um garoto, Pedro. Ela mora em São Paulo e ele em Belo Horizonte." },
+      { who: "Rafa", subj: "Re: A vida, aqui e agora!", text: "Eu nem sabia q uma história podia ser escrita por duas pessoas... A gente devia escrever uma juntos, não é?" }
+    ] },
+  { id: "google-maps", side: "rj", kind: "tag", temas: ["lugares"],
+    route: "BOURBON ST · SANFORD STADIUM",
+    title: "Viajando pelos e-mails",
+    short: "Juju visita no Google Maps cada lugar que Rafa conta.",
+    ctx: "A internet aproxima os dois: ele conta, ela pesquisa, e é como se estivesse lá.",
+    quotes: [
+      { who: "Juju", subj: "Love!!!", text: "Ah, preciso te dizer: tenho viajado com seus e-mails. Procuro tudo na internet. A Bourbon Street e todo o French Quarter são lindos! [...] Se você aumentar o zoom até o máximo, ele te leva pro meio da rua!" },
+      { who: "Rafa", subj: "Abacaxi", text: "Depois do piquenique no campus, meu pai nos levou até o estádio da universidade, ali perto. O Sanford Stadium é um show, Juju, vc nem faz ideia." }
+    ] },
+  { id: "final", side: "rj", kind: "polaroid", img: "assets/rafa-juju-final.jpg", temas: ["amor"],
+    title: "Saca essa! Saquei!!!",
+    cap: "Ah, Rafa, Rafa, Rafa...",
+    ctx: "O final. O pai de Rafa quer usar as milhas para viajar no Carnaval. Para onde? Juju entende na hora, e a resposta dela tem só três palavras.",
+    quotes: [
+      { who: "Rafa", subj: "Re: Bem no meio da rede!", text: "O primeiro lance é um tal de Skype. [...] A gente pode se ver enquanto tá papeando." },
+      { who: "Rafa", subj: "Saca essa!", text: "Ah, o outro lance q eu tenho pra te contar é o seguinte: meu pai andou falando q tava a fim de usar as milhas aéreas dele pra gente viajar neste Carnaval!\nE sabe pra onde ele quer ir, Juju? Adivinha?" },
+      { who: "Juju", subj: "Saquei!!!", text: "Ah, Rafa, Rafa, Rafa..." }
+    ] },
+
+  // ---------------- João & Vivina ----------------
+  { id: "curitiba", side: "jv", kind: "tag", temas: ["lugares", "amor"],
+    route: "CURITIBA · 1994",
+    title: "A Rua 24 Horas",
+    short: "Onde nasceu a ideia de escreverem uma história juntos.",
+    ctx: "Os dois eram jurados de um concurso de contos. Quinze anos depois, João lembra da promessa.",
+    quotes: [
+      { who: "João", subj: "Um início", text: "Lembra que combinamos, anos atrás, de escrever uma história juntos?\nFoi em Curitiba, 1994.\nTínhamos ido passear na Rua 24 horas." },
+      { who: "João", subj: "Saudades", text: "Eu era um menino ainda, quase o Rafa!\nE pensei: eis aí uma pessoa linda – um dia vou escrever um livro com ela." }
+    ] },
+  { id: "inicio", side: "jv", kind: "email", temas: ["amor"],
+    title: "Um início",
+    short: "05/02/2009: João manda o primeiro e-mail do Rafa.",
+    ctx: "Vivina responde intercalando cada linha do e-mail dele, um jeito de conversar que volta no final do livro.",
+    quotes: [
+      { who: "João", subj: "Um início", text: "Segue o primeiro capítulo.\nÉ o e-mail de um garoto que muda com os pais para os Estados Unidos. Um e-mail de saudades.\nNão sei se está bom. É apenas um começo." },
+      { who: "Vivina", subj: "Re: Um início", text: "E-mail bonito, João.\nEu sei, tá ótimo. Muito mais que um começo." }
+    ] },
+  { id: "esperar", side: "jv", kind: "postit", color: "y", temas: ["familia"],
+    title: "Esperar é uma aprendizagem",
+    short: "Rafa pode esperar pela Juju o tempo que precisar.",
+    sign: "— João",
+    ctx: "João acaba de perder a tia que lhe deu os primeiros livros. Vivina está atrasada. Ele responde com paciência.",
+    quotes: [
+      { who: "João", subj: "Re: Logo te escrevo", text: "Primeiro os vínculos afetivos da realidade, depois os da ficção.\nRafa pode esperar pela Juju o tempo que precisar.\nAté porque esse será o livro mais lindo que escreveremos." },
+      { who: "João", subj: "Re: Logo te escrevo", text: "Esperar é uma aprendizagem.\nGosto de aprender." }
+    ] },
+  { id: "por-que-athens", side: "jv", kind: "polaroid", img: "assets/joao-vivina.jpg", temas: ["lugares"],
+    title: "Por que Athens?",
+    cap: "Escrito de longe",
+    ctx: "João conheceu Athens numa viagem e escolheu a cidade para o Rafa morar. Sempre que volta ao livro, ele está viajando.",
+    quotes: [
+      { who: "João", subj: "Re: Os passarinhos do mundo", text: "Conheci essa cidade meses atrás e achei que seria legal o Rafa viver lá." },
+      { who: "João", subj: "Saudades", text: "Curiosamente, sempre que retorno ao nosso projeto, estou viajando, fora de casa, o que contribui na hora de escrever as mensagens do Rafa, o tempo todo com saudades da Juju." }
+    ] },
+  { id: "signos-autores", side: "jv", kind: "postit", color: "b", temas: ["amor"],
+    title: "Taurino e geminiana",
+    short: "Eu sou taurino, hein!",
+    sign: "— João, como o Rafa",
+    ctx: "Os signos dos personagens vêm dos autores. João é de Touro, como Rafa. Vivina é de Gêmeos e reconhece em Juju uma leonina.",
+    quotes: [
+      { who: "João", subj: "Re: Agora vai!", text: "Bem, geminiana, agora você tem um compromisso com o Rafa, e não pode nem pensar em não escrever nunca mais.\nPode demorar.\nMas não me esqueça.\nEu sou taurino, hein!" },
+      { who: "Vivina", subj: "Re: Uma ideia!", text: "Tudo bem, ela é leonina desde que nasceu! Eu nasci geminiana..." }
+    ] },
+  { id: "suica", side: "jv", kind: "tag", temas: ["lugares"],
+    route: "LAGO DE GENEBRA · SUÍÇA",
+    title: "Um castelo na Suíça",
+    short: "A primeira coisa que João escreve na residência de escritores é a carta do Rafa.",
+    ctx: "Vivina brinca que a Juju ficou chique, recebendo carta da Suíça, mesmo sem saber.",
+    quotes: [
+      { who: "João", subj: "Re: Re: Rafa a caminho", text: "Sim, sim, estou aqui, num castelo, perto do lago de Genebra, num programa de escritores residentes." },
+      { who: "Vivina", subj: "Re: Rafa a caminho", text: "a Juju tá muito chique, recebendo carta da Suíça! Pena que ela não saiba." }
+    ] },
+  { id: "cafe", side: "jv", kind: "polaroid", img: "assets/cafe.jpg", temas: ["lugares", "amor"],
+    title: "O café na chuva",
+    cap: "Oscar Café, desativado",
+    ctx: "Depois de meses sem escrever, os dois marcam um café para retomar o livro. O café tinha fechado, mas havia uma livraria ao lado.",
+    quotes: [
+      { who: "Vivina", subj: "Café", text: "vamos no Oscar Café? Nunca fui lá, vai ser bom inaugurá-lo com você, o Rafa e a Juju." },
+      { who: "Vivina", subj: "Algumas histórias", text: "o Oscar Café desativado não estava no programa, não é? Ainda bem que havia a livraria, pertinho." }
+    ] },
+  { id: "india", side: "jv", kind: "email", temas: ["lugares"],
+    title: "Da Índia para a Juju",
+    short: "João escreve o Rafa numa residência perto de Bangalore.",
+    ctx: "O e-mail se perde na zona rural da Índia e chega depois. A viagem vira reflexão sobre precisar de pouco, usando a ideia do testamento da Juju.",
+    quotes: [
+      { who: "Vivina", subj: "Re: Você recebeu a continuação?", text: "Que emoção, nunca recebi nada diretamente da zona rural do sul da Índia." },
+      { who: "João", subj: "Em ação", text: "Valendo-me das palavras da Juju, sobre testamento, me sinto mais rico a cada dia por precisar menos do que tanta gente se esforça pra ter mais." }
+    ] },
+  { id: "personagens", side: "jv", kind: "postit", color: "g", temas: ["cultura"],
+    title: "Personagens fora do calendário",
+    short: "Personagens costumam ser seres mais felizes que nós. Mais infelizes também.",
+    sign: "— Vivina",
+    ctx: "João nota que a história mistura notícias de anos diferentes. Vivina defende que a ficção pode ir e vir no tempo.",
+    quotes: [
+      { who: "João", subj: "Em ação", text: "Fiquei com algumas dúvidas que partilho com você: o tempo da obra não coincide bem com o da realidade, já que ficamos um espaço sem escrevê-la." },
+      { who: "Vivina", subj: "Re: A história continua...", text: "Personagens costumam ser seres mais felizes que nós. Mais infelizes também.\nPor esse e por tantos outros motivos, João, penso que podemos dispensá-las do registro rígido dos fatos, tudo a tempo e a hora." }
+    ] },
+  { id: "amizade", side: "jv", kind: "email", temas: ["amor"],
+    title: "Um amor que nunca acaba",
+    short: "No lançamento de A vida naquela hora, teve até carona.",
+    ctx: "A carona da Juju e do pai na história aconteceu de verdade, com Vivina. A frase da amizade ecoa o primeiro e-mail do Rafa.",
+    quotes: [
+      { who: "João", subj: "Rafa está voltando", text: "E tem uma frase que eu gosto de dizer, e aprendi com uma amiga querida: “a amizade é um amor que nunca acaba”." },
+      { who: "Vivina", subj: "Um amor que nunca acaba", text: "Como diria a Juju, a amizade é um love eterno." }
+    ] },
+  { id: "findas", side: "jv", kind: "polaroid", img: "assets/autores.jpg", temas: ["amor", "cultura"],
+    title: "Coisas lindas, porque findas",
+    cap: "Os dois autores",
+    ctx: "Com o livro chegando ao fim, João agradece a parceria. Vivina reconhece Drummond na última frase.",
+    quotes: [
+      { who: "João", subj: "Saudades", text: "No meio desses e-mails trocados por nós, tem o Caminho de Santiago, tem a solidão, tem as dores que só nós sabemos, tem a esperança, tem o nosso rosto inundado de tristezas e alegrias.\nE tem a vida latejando, saltando para o território das coisas lindas – justamente porque são findas." },
+      { who: "Vivina", subj: "Re: Saudades", text: "Ah, Drummond, Drummond..." }
+    ] },
+  { id: "tres-palavrinhas", side: "jv", kind: "postit", color: "p", temas: ["amor"],
+    title: "Três palavrinhas",
+    short: "Uma só, três vezes.",
+    sign: "— Juju, a exclamativa",
+    ctx: "O fim do lado de Rafa e Juju foi uma sugestão do João, e a Vivina aceitou: Juju responde só “Rafa, Rafa, Rafa...”.",
+    quotes: [
+      { who: "João", subj: "Re: No ato", text: "Talvez ela resolva escrever uma ou outra palavrinha só, do tipo: Rafa, Rafa, Rafa..." },
+      { who: "Vivina", subj: "Re: Re: Sol", text: "O que a Juju aprontou, te enviei no mesmo dia, recebeu não?\nTrês palavrinhas. Aliás, uma só, três vezes. Pois é!!!" },
+      { who: "João", subj: "Ainda o Sol", text: "Sim, recebi. Juju, a exclamativa." }
+    ] },
+  { id: "paris", side: "jv", kind: "tag", temas: ["lugares", "cultura"],
+    route: "PARIS · MARÇO DE 2012",
+    title: "Um livro pra criar asas",
+    short: "O último e-mail: o livro está pronto para ir para a editora.",
+    ctx: "Vivina sugere mandar o livro para Sonia Junqueira, na Autêntica, que publicou Nós 4 em 2014.",
+    quotes: [
+      { who: "Vivina", subj: "Re: Re: Sol", text: "Muito bom você ter ideias pro nosso livro. Tenho uma só: e se a gente mandasse pra Sonia Junqueira, na Autêntica?" },
+      { who: "Vivina", subj: "Re: Paris", text: "Nosso café espera sua volta. Ansiosamente. Teremos muito o que dizer e resolver, não é? Um livro inteiro pra criar asas..." }
+    ] }
+];
+
+const TIMELINE = {
+  rj: [
+    ["Rafa", "Saudade", "Quinta-feira, cedíssimo, hora de te escrever"],
+    ["Juju", "Saudade também", "Quinta-feira, tardíssimo, hora de te responder"],
+    ["Rafa", "Re: Saudade também", "Dia lindo, azul, azul"],
+    ["Juju", "Adeus, Corpus Christi!", "Tá chovendo sem parar, acredita?"],
+    ["Rafa", "Re: Adeus, Corpus Christi!", "Correndo pra escola, sei lá que dia!"],
+    ["Juju", "Me ajuda!", "Correndo pra casa, sexta-feira, antes do meio-dia"],
+    ["Rafa", "Re: Me ajuda!", "Sábado, quatro da tarde, sofá, preguiça"],
+    ["Juju", "Re: Re: Me ajuda!", "Domingo, dez da manhã, bicicleta, Ibirapuera"],
+    ["Rafa", "Day after e a saudade batendo", "Quarta-feira, todas as horas, pensando em vc"],
+    ["Juju", "Re: Day after e a saudade batendo", "Quarta também, pensando em quem?"],
+    ["Rafa", "Abacaxi", "Quarta-feira, tarde da noite, sozinho"],
+    ["Juju", "Love!!!", "Dia chato, q não acaba"],
+    ["Rafa", "Re: Love!!!", "Domingo, dia incrível, vc escreveu, viva!"],
+    ["Rafa", "Testamentinho", "Terça-feira, antes de andar de bicicleta"],
+    ["Juju", "Dear! Dear!", "Dia de Santo Antônio, festa junina na escola"],
+    ["Juju", "Descolorirá!", "Mesmo dia, antes da festa"],
+    ["Rafa", "Re: Descolorirá!", "Dia de Santo Antônio, sem festa..."],
+    ["Juju", "A vida, aqui e agora!", "Dia de santo nenhum, tarde da noite, sono..."],
+    ["Rafa", "Re: A vida, aqui e agora!", "Domingo, sol, calor, bicicleta. Cadê vc?"],
+    ["Rafa", "Re: A vida, aqui e agora!", "Domingo, o tempo não passa, cadê vc, Juju?"],
+    ["Juju", "Bem no meio da rede!", "Quarta, antes do treino"],
+    ["Rafa", "Re: Bem no meio da rede!", "Sábado, depois de conversar com meu pai"],
+    ["Rafa", "Saca essa!", "Quarta, antes de voar"],
+    ["Juju", "Saquei!!!", "Quinta, o dia inteiro sonhando"]
+  ],
+  jv: [
+    ["João e Vivina", "Curitiba", "1994 · jurados de um concurso de contos"],
+    ["João", "Um início", "05/02/2009 · o primeiro e-mail do Rafa"],
+    ["Vivina", "Agora vai!", "23/03/2009 · a Juju responde"],
+    ["João", "Rafa a caminho", "06/08/2009 · escrito na Suíça"],
+    ["João", "Re: Uma ideia!", "15/10/2009 · fotos e anexos na história"],
+    ["Vivina", "Algumas histórias", "07/04/2010 · o café que estava fechado"],
+    ["João", "Re: Por favor", "26/06/2010 · de Ushuaia, “no fim do mundo”"],
+    ["João", "Saudades", "13/01/2011 · da Índia, perto de Bangalore"],
+    ["João", "A vida, aqui e agora!", "06/08/2011 · lançamento de A vida naquela hora"],
+    ["João", "Saudades", "09/02/2012 · o Rafa termina a história"],
+    ["Vivina", "Três palavrinhas", "24/02/2012 · a Juju fecha o livro"],
+    ["João", "Paris", "16/03/2012 · um livro pra criar asas"],
+    ["Autêntica", "nós 4", "2014 · o livro é publicado"]
+  ]
+};
+
+/* ===== Estado ===== */
+let side = location.hash === "#joao-vivina" ? "jv" : "rj";
+let tema = "todos";
+let openIndex = -1;
+const canDrag = window.matchMedia("(pointer: fine)").matches;
+if (canDrag) document.documentElement.classList.add("can-drag");
+
+const $ = (s) => document.querySelector(s);
+const board = $("#board");
+const esc = (s) => String(s).replace(/[&<>"]/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]));
+const whoClass = (w) => "who-" + w.toLowerCase().replace("ã", "a");
+const tiltFor = (i) => (((i * 37) % 9) - 4) * 0.7;
+const pinColors = ["#b3261e", "#2c5a74", "#d6a62c", "#3f6b3a", "#7b4a8b"];
+
+function visibleMems() {
+  return MEMS.filter((m) => m.side === side && (tema === "todos" || m.temas.includes(tema)));
+}
+
+function cardHTML(m, i) {
+  const holder = i % 3 === 1 ? '<span class="tape"></span>' : `<span class="pin" style="--pin:${pinColors[i % pinColors.length]}"></span>`;
+  const first = m.quotes[0];
+  if (m.kind === "email") {
+    const other = { Rafa: "Juju", Juju: "Rafa", "João": "Vivina", Vivina: "João" }[first.who] || "";
+    return `${holder}<div class="mailhead" aria-hidden="true">
+        <div><b>De:</b> <span class="${whoClass(first.who)}">${esc(first.who)}</span></div>
+        <div><b>Para:</b> ${esc(other)}</div>
+        <div><b>Assunto:</b> ${esc(first.subj)}</div>
+      </div><h3>${esc(m.title)}</h3><p>${esc(m.short)}</p>`;
+  }
+  if (m.kind === "polaroid") {
+    return `${holder}<img src="${m.img}" alt="" loading="lazy"><div class="cap">${esc(m.cap)}<small>${esc(m.title)}</small></div>`;
+  }
+  if (m.kind === "postit") {
+    return `${holder}<div class="big">${esc(m.short)}</div><div class="sign">${esc(m.sign || "")}</div>`;
+  }
+  return `${holder}<div class="route">${esc(m.route)}</div><h3>${esc(m.title)}</h3><p>${esc(m.short)}</p>`;
+}
+
+function renderBoard() {
+  const list = MEMS.filter((m) => m.side === side);
+  board.innerHTML = list.map((m, i) => {
+    const kindClass = m.kind + (m.kind === "postit" && m.color ? " " + m.color : "");
+    const hide = tema !== "todos" && !m.temas.includes(tema);
+    return `<div class="card ${kindClass}" role="button" tabindex="0" data-id="${m.id}"
+      style="--tilt:${tiltFor(i)}deg" aria-label="${esc(m.title)}: abrir memória"${hide ? " hidden" : ""}>${cardHTML(m, i)}</div>`;
+  }).join("");
+  $("#empty").hidden = visibleMems().length > 0;
+}
+
+function renderChips() {
+  const own = MEMS.filter((m) => m.side === side);
+  const entries = [["todos", "Todas", own.length]].concat(
+    Object.entries(TEMAS).map(([k, v]) => [k, v, own.filter((m) => m.temas.includes(k)).length]).filter((e) => e[2] > 0)
+  );
+  if (!entries.some((e) => e[0] === tema)) tema = "todos";
+  $("#chips").innerHTML = entries.map(([k, v, n]) =>
+    `<button class="chip" type="button" data-tema="${k}" aria-pressed="${k === tema}">${esc(v)}<span class="n">${n}</span></button>`
+  ).join("");
+}
+
+function renderTimeline() {
+  const items = TIMELINE[side];
+  $("#tl").innerHTML = items.map(([who, subj, sent], i) => {
+    const last = i === items.length - 1;
+    return `<div class="tl-item${last ? " final" : ""}">
+      <div class="num">${side === "rj" ? "e-mail " : ""}${String(i + 1).padStart(2, "0")}/${items.length}</div>
+      <div class="from ${whoClass(who.split(" ")[0])}">${esc(who)}</div>
+      <div class="subj">${esc(subj)}</div>
+      <div class="sent">${side === "rj" ? "Enviada: " : ""}${esc(sent)}</div>
+    </div>`;
+  }).join("");
+  $("#tl").scrollLeft = 0;
+}
+
+function renderSide() {
+  const s = SIDES[side];
+  document.body.dataset.side = side;
+  $("#hero-subject").textContent = s.subject;
+  $("#cover-eyebrow").textContent = s.eyebrow;
+  $("#hero-lead").textContent = s.lead;
+  $("#board-title").innerHTML = s.boardTitle;
+  $("#board-sub").textContent = s.boardSub;
+  $("#tl-title").textContent = s.tlTitle;
+  $("#tl-sub").textContent = s.tlSub;
+  $("#flip").textContent = side === "rj" ? "Vire o livro ↻ João & Vivina" : "Vire o livro ↻ Rafa & Juju";
+  if (!canDrag) $("#hint").textContent = "Toque num papel para ler o trecho do livro.";
+  renderChips();
+  renderBoard();
+  renderTimeline();
+}
+
+/* ===== Modal ===== */
+const dlg = $("#dlg");
+function openMemory(id) {
+  const list = visibleMems();
+  openIndex = list.findIndex((m) => m.id === id);
+  if (openIndex < 0) return;
+  fillMemory(list[openIndex]);
+  if (!dlg.open) dlg.showModal();
+  $("#m-close").focus();
+}
+function fillMemory(m) {
+  $("#m-tags").innerHTML = m.temas.map((t) => `<span class="m-tag">${esc(TEMAS[t])}</span>`).join("");
+  $("#m-title").textContent = m.title;
+  $("#m-ctx").textContent = m.ctx;
+  $("#m-img").innerHTML = m.img ? `<img src="${m.img}" alt="Colagem de Christiane Costa para o livro Nós 4">` : "";
+  $("#m-quotes").innerHTML = m.quotes.map((q) =>
+    `<figure class="${whoClass(q.who).replace("who-", "")}"><blockquote>${esc(q.text)}</blockquote>
+     <figcaption>— ${esc(q.who)}, no e-mail “${esc(q.subj)}”</figcaption></figure>`
+  ).join("");
+  dlg.scrollTop = 0;
+}
+function stepMemory(d) {
+  const list = visibleMems();
+  if (!list.length) return;
+  openIndex = (openIndex + d + list.length) % list.length;
+  fillMemory(list[openIndex]);
+}
+$("#m-close").addEventListener("click", () => dlg.close());
+$("#m-prev").addEventListener("click", () => stepMemory(-1));
+$("#m-next").addEventListener("click", () => stepMemory(1));
+dlg.addEventListener("click", (e) => { if (e.target === dlg) dlg.close(); });
+dlg.addEventListener("keydown", (e) => {
+  if (e.key === "ArrowRight") stepMemory(1);
+  if (e.key === "ArrowLeft") stepMemory(-1);
+});
+
+/* ===== Cartões: clicar, teclado e arrastar ===== */
+let drag = null;
+let zTop = 10;
+board.addEventListener("keydown", (e) => {
+  const card = e.target.closest(".card");
+  if (card && (e.key === "Enter" || e.key === " ")) { e.preventDefault(); openMemory(card.dataset.id); }
+});
+board.addEventListener("pointerdown", (e) => {
+  const card = e.target.closest(".card");
+  if (!card || e.button > 0) return;
+  const cs = getComputedStyle(card);
+  drag = {
+    card, id: e.pointerId, x: e.clientX, y: e.clientY,
+    dx: parseFloat(cs.getPropertyValue("--dx")) || 0,
+    dy: parseFloat(cs.getPropertyValue("--dy")) || 0,
+    moved: false
+  };
+  if (canDrag) card.setPointerCapture(e.pointerId);
+});
+board.addEventListener("pointermove", (e) => {
+  if (!drag || e.pointerId !== drag.id || !canDrag) return;
+  const mx = e.clientX - drag.x, my = e.clientY - drag.y;
+  if (!drag.moved && Math.hypot(mx, my) < 6) return;
+  if (!drag.moved) {
+    drag.moved = true;
+    drag.card.classList.add("dragging");
+    drag.card.style.zIndex = ++zTop;
+  }
+  drag.card.style.setProperty("--dx", drag.dx + mx + "px");
+  drag.card.style.setProperty("--dy", drag.dy + my + "px");
+});
+function endDrag(e) {
+  if (!drag || e.pointerId !== drag.id) return;
+  const { card, moved } = drag;
+  card.classList.remove("dragging");
+  if (moved) card.classList.add("lifted");
+  drag = null;
+  if (!moved && e.type === "pointerup") openMemory(card.dataset.id);
+}
+board.addEventListener("pointerup", endDrag);
+board.addEventListener("pointercancel", endDrag);
+
+$("#shuffle").addEventListener("click", () => {
+  const cards = [...board.children];
+  const seed = Math.floor(Math.random() * 97) + 3;
+  cards.sort(() => Math.random() - 0.5).forEach((c, i) => {
+    c.style.setProperty("--dx", "0px");
+    c.style.setProperty("--dy", "0px");
+    c.style.setProperty("--tilt", (((i * seed) % 9) - 4) * 0.7 + "deg");
+    c.style.zIndex = "";
+    c.classList.remove("lifted");
+    board.appendChild(c);
+  });
+});
+
+/* ===== Filtros ===== */
+$("#chips").addEventListener("click", (e) => {
+  const chip = e.target.closest(".chip");
+  if (!chip) return;
+  tema = chip.dataset.tema;
+  document.querySelectorAll(".chip").forEach((c) => c.setAttribute("aria-pressed", String(c === chip)));
+  const own = MEMS.filter((m) => m.side === side);
+  [...board.children].forEach((card) => {
+    const m = own.find((x) => x.id === card.dataset.id);
+    card.hidden = tema !== "todos" && !m.temas.includes(tema);
+  });
+  $("#empty").hidden = visibleMems().length > 0;
+});
+
+/* ===== Vire o livro ===== */
+const reduce = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+function setSide(next, push) {
+  if (next === side) return;
+  const main = $("#main");
+  const apply = () => {
+    side = next;
+    tema = "todos";
+    renderSide();
+    if (push) history.replaceState(null, "", side === "jv" ? "#joao-vivina" : "#rafa-juju");
+  };
+  if (reduce) { apply(); return; }
+  main.classList.add("turn-out");
+  setTimeout(() => {
+    apply();
+    main.classList.remove("turn-out");
+    main.classList.add("turn-in");
+    setTimeout(() => main.classList.remove("turn-in"), 450);
+  }, 380);
+}
+$("#flip").addEventListener("click", () => {
+  setSide(side === "rj" ? "jv" : "rj", true);
+  $("#board-title").scrollIntoView({ behavior: reduce ? "auto" : "smooth", block: "start" });
+});
+window.addEventListener("hashchange", () => setSide(location.hash === "#joao-vivina" ? "jv" : "rj", false));
+
+/* ===== Linha do tempo ===== */
+const tl = $("#tl");
+const tlStep = (d) => tl.scrollBy({ left: d * Math.max(220, tl.clientWidth * 0.8), behavior: reduce ? "auto" : "smooth" });
+$("#tl-prev").addEventListener("click", () => tlStep(-1));
+$("#tl-next").addEventListener("click", () => tlStep(1));
+tl.addEventListener("keydown", (e) => {
+  if (e.key === "ArrowRight") { e.preventDefault(); tlStep(1); }
+  if (e.key === "ArrowLeft") { e.preventDefault(); tlStep(-1); }
+});
+
+/* ===== Avião no arco ===== */
+(function plane() {
+  const arc = document.getElementById("arc");
+  const p = document.getElementById("plane");
+  const len = arc.getTotalLength();
+  const place = (t, back) => {
+    const a = arc.getPointAtLength(t * len), b = arc.getPointAtLength(Math.min(len, t * len + 1));
+    const ang = Math.atan2(b.y - a.y, b.x - a.x) * 180 / Math.PI + (back ? 180 : 0);
+    p.setAttribute("transform", `translate(${a.x} ${a.y}) rotate(${ang})`);
+  };
+  if (reduce) { place(0.5); return; }
+  let start = null;
+  const tick = (ts) => {
+    if (start === null) start = ts;
+    const t = ((ts - start) / 9000) % 1;
+    place(t < 0.5 ? t * 2 : 2 - t * 2, t >= 0.5);
+    requestAnimationFrame(tick);
+  };
+  place(0.5);
+  requestAnimationFrame(tick);
+})();
+
+/* ===== Nome do aluno (fica salvo só neste navegador) ===== */
+const autor = $("#autor");
+try { autor.value = localStorage.getItem("nos4-autor") || ""; } catch (e) {}
+autor.addEventListener("input", () => { try { localStorage.setItem("nos4-autor", autor.value); } catch (e) {} });
+
+renderSide();
+</script>
+</body>
+</html>
