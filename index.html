@@ -529,19 +529,11 @@ footer {
 footer .wrap { display: grid; grid-template-columns: minmax(0, 1.2fr) minmax(0, 1fr); gap: 1.5rem 2.5rem; }
 footer h2 { font-family: var(--f-display); font-weight: 600; font-size: 1.6rem; margin: 0 0 .4rem; }
 footer p { margin: 0 0 .5rem; max-width: 62ch; }
-footer label { font-family: var(--f-ui); font-weight: 700; font-size: .8rem; letter-spacing: .1em; text-transform: uppercase; display: block; margin-bottom: .35rem; color: var(--footer-soft); }
-footer input {
-  width: 100%;
-  font-family: var(--f-hand);
-  font-size: 1.7rem;
-  background: transparent;
-  color: var(--footer-ink);
-  border: 0;
-  border-bottom: 2px dashed var(--footer-soft);
-  padding: .1rem 0;
-}
-footer input::placeholder { color: var(--footer-ink); opacity: .5; }
-body[data-side="jv"] footer input { font-style: italic; }
+.autor-rotulo { font-family: var(--f-ui); font-weight: 700; font-size: .8rem; letter-spacing: .1em; text-transform: uppercase; margin: 0 0 .2rem; color: var(--footer-soft); }
+.autor-nome { font-family: var(--f-hand); font-weight: 700; font-size: 2rem; line-height: 1.1; margin: 0 0 .25rem; text-wrap: balance; }
+.autor-turma { font-family: var(--f-ui); font-weight: 700; font-size: 1rem; margin: 0; }
+body[data-side="jv"] .autor-nome { font-style: italic; font-weight: 600; font-size: 2.1rem; }
+body[data-side="jv"] .autor-turma { font-family: var(--f-body); font-weight: 400; font-variant: small-caps; letter-spacing: .05em; font-size: 1.1rem; }
 
 /* ---------- modal ---------- */
 dialog.memory {
@@ -717,8 +709,9 @@ body[data-side="jv"] .memory figcaption { font-family: var(--f-mono); font-weigh
       <p>CARRASCOZA, João Anzanello; VIANA, Vivina de Assis. <i>Nós 4</i>. Ilustrações de Christiane Costa. Belo Horizonte: Autêntica, 2014. As imagens do mural são colagens de Christiane Costa reproduzidas do livro.</p>
     </div>
     <div>
-      <label for="autor">Trabalho de</label>
-      <input id="autor" type="text" placeholder="seu nome e turma" autocomplete="off">
+      <p class="autor-rotulo">Trabalho de</p>
+      <p class="autor-nome">Ronaldo Heitor Marques de Oliveira</p>
+      <p class="autor-turma">4º semestre de Informática</p>
       <p style="margin-top:.8rem">Atividade 3 · Quadro de memórias do livro em forma digital · apresentação em 01/12</p>
     </div>
   </div>
@@ -1464,10 +1457,7 @@ tl.addEventListener("keydown", (e) => {
   requestAnimationFrame(tick);
 })();
 
-/* ===== Nome do aluno (fica salvo só neste navegador) ===== */
-const autor = $("#autor");
-try { autor.value = localStorage.getItem("nos4-autor") || ""; } catch (e) {}
-autor.addEventListener("input", () => { try { localStorage.setItem("nos4-autor", autor.value); } catch (e) {} });
+
 
 renderSide();
 </script>
